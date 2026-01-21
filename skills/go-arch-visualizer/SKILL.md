@@ -45,5 +45,7 @@ Please insert this section into your Agent settings or use it as a Prompt prefix
 *   **Avoid Semicolons:** Do not use semicolons (`;`) at the end of `classDef` lines.
 *   **Quote Special Chars:** Always excessively quote labels containing special characters like `{}`, `()`, `:`, or `[]`. Example: Use `id["Label with (parens)"]` instead of `id[Label with (parens)]`.
 *   **Quote Arrow Labels:** Always quote labels on relationship arrows, especially if they contain non-English characters or spaces. Example: `A -- "Label" --> B`.
+*   **Subgraph IDs & Labels:** Do not use spaces in subgraph IDs. For labels with spaces or special characters, ALWAYS quote them. Incorrect: `subgraph MyLayer [My Label]`. Correct: `subgraph MyLayer ["My Label"]`.
 *   **Unique IDs:** Ensure Node IDs (e.g., `NodeA`) are alphanumeric and do not start with numbers or contain spaces. Use `NodeID["Label"]` for display text.
-*   **Avoid Leading Numbers with Periods:** Typora's Mermaid renderer may misinterpret or truncate labels starting with `1. ` or similar. Use colons or simply use descriptive text without leading numbers in arrow labels.
+*   **Avoid Ordered List Format:** NEVER use `1. `, `2. `, etc., at the start of arrow labels. Typora interprets this as a markdown list and breaks rendering. Use colons (e.g., `1: Label`) or just descriptive text.
+*   **Quote Arrow Labels:** Always quote labels on relationship arrows. Example: `A -- "1: Step" --> B`.
